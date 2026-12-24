@@ -20,6 +20,7 @@ Open http://localhost:5173. Without a `MONGODB_URI`, development uses a private 
 | Course pages | `client/src/content/courses.js` |
 | CEO and team pages | `client/src/content/team.js` |
 | Google rating and reviews | `client/src/content/reviews.js` |
+| Questions on the home, Services and Courses pages | `client/src/content/faqs.js` |
 
 Each service, course and person is one entry with its own Google title and description. Add an entry and the page, its links and its line in the sitemap are made for you. The build stops if two pages share a title, or if a title or description is too long for Google.
 

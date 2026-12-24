@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Scene } from '../components/Scene.jsx';
 import { Button, CardLink, Pic } from '../components/ui.jsx';
 import { company, courses, projects, services } from '../content.js';
+import Ask from '../sections/Ask.jsx';
 import { gsap, prefersReduced, useMotion } from '../lib/motion.js';
 import { courseBy, faqsOf, hubs, people, serviceBy } from '../lib/routes.js';
 
@@ -67,13 +68,6 @@ function Steps({ items, title = 'How we work' }) {
 
 const Tools = ({ title, items }) => (
   <section className="wrap tools"><h2>{title}</h2><ul>{items.map((t) => <li key={t}>{t}</li>)}</ul></section>
-);
-
-const Faqs = ({ items }) => (
-  <section className="wrap faqs">
-    <h2 className="title">Questions people ask</h2>
-    <div>{items.map(([q, a], i) => <details key={q} open={i === 0}><summary>{q}<i /></summary><p>{a}</p></details>)}</div>
-  </section>
 );
 
 const Related = ({ title, children }) => <section className="wrap related"><h2 className="title">{title}</h2><ul className="cards">{children}</ul></section>;
@@ -146,7 +140,7 @@ export function ServicePage({ page }) {
         </section>
       )}
       <Tools title={s.slug === 'post-quantum-cryptography' ? 'Standards and tools' : 'Tools we work with'} items={s.tools} />
-      <Faqs items={faqsOf(page)} />
+      <Ask items={faqsOf(page)} {...data} />
       <Office title="Meet us in Bahawalpur" text="Come to the office to talk through your project. Anywhere else in Pakistan, we can do the whole thing by phone, video call and WhatsApp." photos={[meeting, reception]} />
       <Related title="Often paired with">{s.related.map((r) => <ServiceCard key={r} s={serviceBy(r)} />)}</Related>
       <Closing title="Tell us about your project" text="Send a few lines about what you need. We will reply with questions, a plan and a price." action="Start a project" {...data} />
@@ -167,7 +161,7 @@ export function CoursePage({ page }) {
         <div className="fit-after"><h2>What you can do after</h2><p>{c.after}</p>{service && <a href={`/services/${service.slug}`}>See how we do {service.name === 'SEO' || service.name.startsWith('UI') ? service.name : service.name.toLowerCase()} for clients</a>}</div>
       </section>
       <Tools title="Tools you will use" items={c.tools} />
-      <Faqs items={faqsOf(page)} />
+      <Ask items={faqsOf(page)} {...data} />
       <Office title="Learn in Bahawalpur" text="Classes run in our own computer labs on Girls College Road, with laptops set up at the desks." photos={[lab, trainingRoom]} />
       <Related title="Courses that go well with it">{c.related.map((r) => <CourseCard key={r} c={courseBy(r)} />)}</Related>
       <Closing title="Ask for the next start date" text="Tell us which course you want and how to reach you. We will send the timing and the fee." action="Ask about this course" {...data} />
@@ -237,6 +231,7 @@ export function HubPage({ page }) {
       <section className="wrap related" aria-label={page.crumb}>
         {kind === 'team' ? <People list={people} as="h2" /> : <ul className="cards">{kind === 'services' ? services.map((s) => <ServiceCard key={s.slug} s={s} as="h2" />) : courses.map((c) => <CourseCard key={c.slug} c={c} as="h2" />)}</ul>}
       </section>
+      {kind !== 'team' && <Ask items={faqsOf(page)} title={kind === 'courses' ? 'Before you join a course' : 'Before you start a project'} {...(kind === 'courses' ? { 'data-service': 'Courses' } : {})} />}
       <Closing title={kind === 'courses' ? 'Not sure which course to pick?' : 'Tell us what you need'} text={kind === 'courses' ? 'Tell us what you can do now and what you want to earn from. We will suggest where to start.' : 'Send a few lines about your project and we will point you to the right person.'} action="Send a message" {...(kind === 'courses' ? { 'data-service': 'Courses' } : {})} />
     </main>
   );

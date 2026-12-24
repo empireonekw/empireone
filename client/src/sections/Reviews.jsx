@@ -1,6 +1,6 @@
 import { rating, reviews } from '../content.js';
 
-const Stars = ({ value }) => (
+export const Stars = ({ value }) => (
   <span className="stars" role="img" aria-label={`${value} out of 5 stars`}>
     <i style={{ width: `${(value / 5) * 100}%` }} />
   </span>
@@ -26,19 +26,9 @@ function Row({ items, back }) {
   );
 }
 
-// One card with the Google rating. Once content/reviews.js has reviews, they scroll past below a heading instead.
+// Review cards that drift past. Shown once content/reviews.js has reviews; the rating itself is in Ask.jsx.
 export default function Reviews() {
-  if (!reviews.length) {
-    return (
-      <section id="reviews" className="wrap">
-        <div className="rating-card glass">
-          <Stars value={rating.stars} />
-          <h2>{rating.stars} out of 5 on Google</h2>
-          <p>Based on {rating.count} reviews</p>
-        </div>
-      </section>
-    );
-  }
+  if (!reviews.length) return null;
   const rows = reviews.length > 5 ? [reviews.filter((_, i) => i % 2 === 0), reviews.filter((_, i) => i % 2)] : [reviews];
   return (
     <section id="reviews" className="reviews">

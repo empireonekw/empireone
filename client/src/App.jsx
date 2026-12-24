@@ -2,9 +2,11 @@ import { useEffect } from 'react';
 import { Backdrop, Footer, Nav, useGlass } from './components/Chrome.jsx';
 import Popups from './components/Popups.jsx';
 import { useSmoothScroll } from './lib/motion.js';
+import { homeFaqs } from './content.js';
 import { findPage } from './lib/routes.js';
 import { CoursePage, HubPage, MissingPage, PersonPage, ServicePage } from './pages/Detail.jsx';
 import { About, Journey, Training } from './sections/About.jsx';
+import Ask from './sections/Ask.jsx';
 import Courses from './sections/Courses.jsx';
 import Hero from './sections/Hero.jsx';
 import Join from './sections/Join.jsx';
@@ -23,6 +25,7 @@ const Home = () => (
     <Training />
     <Courses />
     <Reviews />
+    <Ask items={homeFaqs} />
     <Join />
   </main>
 );

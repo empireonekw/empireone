@@ -4,6 +4,7 @@ import { services } from './content/services.js';
 
 export { serviceFaqs, services } from './content/services.js';
 export { courses, courseFaqs } from './content/courses.js';
+export { coursesFaqs, homeFaqs, servicesFaqs } from './content/faqs.js';
 export { ceo, team } from './content/team.js';
 export { rating, reviews } from './content/reviews.js';
 

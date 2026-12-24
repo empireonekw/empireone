@@ -322,12 +322,29 @@ main > #services { padding-top: 0; }
   .courses .lead { padding-inline: 20px; }
 }
 
-/* Google rating */
-main > #reviews.wrap { padding-block: clamp(30px, 5vw, 70px) 0; }
-.rating-card { width: min(560px, 100%); margin-inline: auto; padding: clamp(30px, 4vw, 48px); border-radius: 32px; display: grid; justify-items: center; gap: 8px; text-align: center; }
-.rating-card .stars { --s: 38px; margin-bottom: 12px; }
-.rating-card h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); font-variation-settings: var(--wide); }
-.rating-card p { color: #c3cfea; }
+/* Google rating card beside the questions */
+.ask .title { margin-bottom: clamp(26px, 4vw, 56px); }
+.ask-grid { display: grid; grid-template-columns: 4fr 7fr; gap: 20px; align-items: start; }
+.ask-card { position: sticky; top: 100px; display: flex; flex-direction: column; min-height: 400px; padding: clamp(26px, 3vw, 40px); border-radius: 32px; background: radial-gradient(90% 60% at 100% 0%, rgb(140 215 255 / 0.55), transparent 70%), linear-gradient(165deg, #1f8dff, #0b5be0 50%, #0a37b4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 40px 90px -40px rgb(10 100 255 / 0.7); }
+.ask-card .stars { --s: 34px; margin-bottom: 18px; background: rgb(255 255 255 / 0.35); }
+.ask-card .stars i { background: #ffd25e; }
+.ask-score { font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 550; font-variation-settings: var(--wide); line-height: 1.15; margin-bottom: 8px; text-wrap: balance; }
+.ask-more { margin-top: auto; padding-top: 30px; display: grid; justify-items: start; gap: 14px; }
+.ask-more > p { font-size: 1.15rem; font-weight: 550; }
+.ask-more > a { text-underline-offset: 5px; }
+.ask-list { display: grid; gap: 12px; min-width: 0; }
+.ask-list details { border-radius: 24px; interpolate-size: allow-keywords; }
+.ask-list details::details-content { block-size: 0; overflow: hidden; opacity: 0; transition: block-size 0.45s var(--ease), opacity 0.3s, content-visibility 0.45s allow-discrete; }
+.ask-list details[open]::details-content { block-size: auto; opacity: 1; }
+.ask-list details[open] { background: linear-gradient(150deg, rgb(40 120 255 / 0.34), rgb(20 50 140 / 0.24)); }
+.ask-list summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 26px; border-radius: inherit; cursor: pointer; list-style: none; }
+.ask-list summary::-webkit-details-marker { display: none; }
+.ask-list h3 { font-size: 1.2rem; font-weight: 550; line-height: 1.3; }
+.ask-list summary i { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat rgb(255 255 255 / 0.1); transition: background-color 0.3s, color 0.3s; }
+.ask-list summary i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat; transition: transform 0.35s var(--ease); }
+.ask-list summary:hover i, .ask-list details[open] summary i { background-color: #fff; color: #0a37b4; }
+.ask-list details[open] summary i::after { transform: scaleY(0); }
+.ask-list details > p { padding: 0 84px 26px 26px; color: #d3def5; }
 
 /* Google reviews: rows of cards that drift past and stop when you point at them */
 .reviews { padding-block: clamp(60px, 8vw, 120px); overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -466,16 +483,6 @@ main.detail > .wrap { padding-block: clamp(44px, 6vw, 90px); }
 .proof p { margin: 18px 0 28px; color: #c3cfea; }
 .tools h2 { font-size: 1.3rem; font-weight: 550; }
 .tools ul { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 4px 34px; font-size: clamp(1.3rem, 2.4vw, 2rem); font-variation-settings: 'wdth' 114; letter-spacing: -0.01em; color: #cfe0ff; }
-.faqs { display: grid; grid-template-columns: 4fr 8fr; gap: 30px clamp(30px, 6vw, 90px); align-items: start; }
-.faqs details { border-top: 1px solid var(--line); }
-.faqs details:last-child { border-bottom: 1px solid var(--line); }
-.faqs summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; font-size: 1.15rem; font-weight: 550; cursor: pointer; list-style: none; }
-.faqs summary::-webkit-details-marker { display: none; }
-.faqs summary:hover { color: var(--blue-lit); }
-.faqs summary i { position: relative; flex: none; width: 16px; height: 16px; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
-.faqs summary i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat; transition: transform 0.3s; }
-.faqs details[open] summary i::after { transform: scaleY(0); }
-.faqs details p { padding: 0 40px 24px 0; color: #c3cfea; max-width: 42em; }
 .related .title { margin-bottom: clamp(24px, 3vw, 44px); }
 .closing { padding: clamp(32px, 6vw, 84px); border-radius: 36px; background: radial-gradient(70% 120% at 100% 0%, rgb(140 215 255 / 0.5), transparent 70%), linear-gradient(150deg, #1f8dff, #0b55d8 50%, #0a2f9c); }
 .closing h2 { font-size: clamp(1.9rem, 4.4vw, 3.6rem); font-variation-settings: var(--wide); letter-spacing: -0.02em; }
@@ -586,10 +593,14 @@ main.person { padding-top: 0; }
 }
 @media (max-width: 900px) {
   .detail { padding-top: 40px; }
+  .ask-card { position: relative; top: 0; min-height: 0; }
+  .ask-list summary { padding: 18px 20px; }
+  .ask-list h3 { font-size: 1.08rem; }
+  .ask-list details > p { padding: 0 20px 20px; }
   .hub-top { margin-top: -40px; padding-top: 60px; }
   .office { grid-template-columns: 1fr 1fr; }
   .office > div:first-child { grid-column: 1 / -1; padding: 0; }
-  main > .join, .top, .proof, .fit, .faqs, .about-person { grid-template-columns: 1fr; }
+  main > .join, .top, .proof, .fit, .ask-grid, .about-person { grid-template-columns: 1fr; }
   .scene-card { width: min(440px, 100%); margin-inline: auto; }
   .steps ol { grid-template-columns: 1fr 1fr; }
   .skills > div { grid-template-columns: 1fr 1fr; }

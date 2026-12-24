@@ -1,5 +1,5 @@
 // Your Google rating, and the reviews shown on the home page.
-// Only add real reviews, word for word. They replace the single rating card as soon as this list has one.
+// Only add real reviews, word for word. They appear on the home page as soon as this list has one.
 // One review looks like this:
 //   { name: 'Name as shown on Google', stars: 5, when: 'October 2026', text: 'What they wrote.' },
 

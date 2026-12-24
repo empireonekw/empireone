@@ -1,5 +1,5 @@
 // Every public page of the site. Used by the browser, the build (one HTML file per page) and the sitemap.
-import { ceo, company, courseFaqs, courses, serviceFaqs, services, team } from '../content.js';
+import { ceo, company, courseFaqs, courses, coursesFaqs, homeFaqs, serviceFaqs, servicesFaqs, services, team } from '../content.js';
 
 const SITE = 'https://empireone.pk';
 const ORG = `${SITE}/#organization`;
@@ -28,7 +28,13 @@ export const hubs = {
   },
 };
 
-export const faqsOf = (page) => (page.type === 'course' ? [page.item.faq, ...courseFaqs] : page.type === 'service' ? [...page.item.faqs, ...serviceFaqs] : []);
+export function faqsOf({ type, kind, item }) {
+  if (type === 'home') return homeFaqs;
+  if (type === 'service') return [...item.faqs, ...serviceFaqs];
+  if (type === 'course') return [item.faq, ...courseFaqs];
+  if (type === 'hub') return { services: servicesFaqs, courses: [...coursesFaqs, ...courseFaqs] }[kind] || [];
+  return [];
+}
 
 export const pages = [
   {
