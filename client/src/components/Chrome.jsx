@@ -89,7 +89,7 @@ export function Nav({ home }) {
 const contacts = [
   ['mail', 'Email', company.email, `mailto:${company.email}`],
   ['phone', 'Phone', company.phone, company.tel],
-  ['whatsapp', 'WhatsApp', company.whatsappNumber, company.whatsapp],
+  ['whatsapp', 'WhatsApp', company.phone, company.whatsapp],
 ];
 
 export const Footer = () => (
@@ -116,10 +116,7 @@ export const Footer = () => (
         </nav>
         <nav aria-label="Our products"><h2>Our products</h2>{projects.map((p) => <a key={p.name} href={p.url} target="_blank" rel="noopener">{p.name}</a>)}</nav>
       </div>
-      <div className="footer-places">
-        <address><h2>{company.legalName}</h2>{company.address}</address>
-        <address><h2>Bahawalpur office and classes</h2>{company.office}</address>
-      </div>
+      <address className="footer-place"><h2>{company.legalName}</h2>{company.address}</address>
     </div>
     <p className="footer-word" aria-hidden="true">EmpireOne</p>
     <p className="footer-legal">© {new Date().getFullYear()} {company.legalName}. All rights reserved.</p>

@@ -80,7 +80,7 @@ const Office = ({ title, text, photos }) => (
     <div>
       <h2 className="title">{title}</h2>
       <p>{text}</p>
-      <address>{company.office}<a href={company.whatsapp} target="_blank" rel="noopener">WhatsApp {company.whatsappNumber}</a></address>
+      <address><a href={company.whatsapp} target="_blank" rel="noopener">WhatsApp {company.phone}</a></address>
     </div>
     {photos.map(([name, alt, w, h]) => <div className="photo" key={name}><Pic src={`/img/${name}.webp`} alt={alt} width={w} height={h} sizes="(max-width: 900px) 440px, 700px" loading="lazy" /></div>)}
   </section>
@@ -97,7 +97,7 @@ const Closing = ({ title, text, action, ...data }) => (
       <p>{text}</p>
       <div className="actions">
         <Button type="button" data-popup="contact" {...data}>{action}</Button>
-        <a className="outline" href={company.whatsapp} target="_blank" rel="noopener">WhatsApp {company.whatsappNumber}</a>
+        <a className="outline" href={company.whatsapp} target="_blank" rel="noopener">WhatsApp {company.phone}</a>
       </div>
     </div>
   </section>
@@ -162,7 +162,7 @@ export function CoursePage({ page }) {
       </section>
       <Tools title="Tools you will use" items={c.tools} />
       <Ask items={faqsOf(page)} {...data} />
-      <Office title="Learn in Bahawalpur" text="Classes run in our own computer labs on Girls College Road, with laptops set up at the desks." photos={[lab, trainingRoom]} />
+      <Office title="Learn in Bahawalpur" text="Classes run in our own computer labs, with laptops set up at the desks." photos={[lab, trainingRoom]} />
       <Related title="Courses that go well with it">{c.related.map((r) => <CourseCard key={r} c={courseBy(r)} />)}</Related>
       <Closing title="Ask for the next start date" text="Tell us which course you want and how to reach you. We will send the timing and the fee." action="Ask about this course" {...data} />
     </main>

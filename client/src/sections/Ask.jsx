@@ -15,7 +15,7 @@ export default function Ask({ items, title = 'Questions people ask', ...data }) 
           <div className="ask-more">
             <p>Did not find your answer?</p>
             <Button type="button" data-popup="contact" {...data}>Ask us</Button>
-            <a href={company.whatsapp} target="_blank" rel="noopener">WhatsApp {company.whatsappNumber}</a>
+            <a href={company.whatsapp} target="_blank" rel="noopener">WhatsApp {company.phone}</a>
           </div>
         </aside>
         <div className="ask-list">

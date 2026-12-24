@@ -6,7 +6,7 @@ export const homeFaqs = [
   ['How much does a website cost in Pakistan?', 'It depends on the number of pages and on features such as payments or user accounts. Tell us what you need and we send a written price before any work starts.'],
   ['Do you work with businesses outside Bahawalpur?', 'Yes. We take projects from anywhere in Pakistan and work by phone, video call and WhatsApp. If you are nearby, come and see us at the office.'],
   ['Can I learn these skills from you?', 'Yes. We teach 12 courses, including SEO, freelancing, WordPress, app development and graphic design, at our Bahawalpur office and online.'],
-  ['How do I start a project?', 'Send us a message or WhatsApp 0327 2900000 with a few lines about what you need. We reply with questions, then a plan and a price.'],
+  ['How do I start a project?', 'Send us a message or WhatsApp +1 505 575 3870 with a few lines about what you need. We reply with questions, then a plan and a price.'],
 ];
 
 export const servicesFaqs = [

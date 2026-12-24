@@ -581,8 +581,7 @@ main.person { padding-top: 0; }
 .footer nav a { justify-self: start; background: linear-gradient(#6cbcff, #6cbcff) 0 100% / 0 1px no-repeat; transition: background-size 0.35s var(--ease), color 0.2s; }
 .footer nav a:hover { color: #fff; background-size: 100% 1px; }
 .footer-courses > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
-.footer-places { margin-top: clamp(36px, 4vw, 60px); padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(28px, 5vw, 80px); color: #c3cfea; }
-.footer-places address { max-width: 30em; }
+.footer-place { margin-top: clamp(36px, 4vw, 60px); padding-top: 28px; border-top: 1px solid var(--line); color: #c3cfea; }
 .footer-word { margin-top: clamp(20px, 3vw, 44px); text-align: center; font-size: 13vw; font-weight: 600; font-variation-settings: var(--wide); letter-spacing: -0.05em; line-height: 0.8; text-transform: uppercase; white-space: nowrap; background: linear-gradient(180deg, #7cc4ff, rgb(20 110 255 / 0.55) 60%, rgb(10 60 200 / 0.12)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-block: 0.06em; user-select: none; -webkit-user-select: none; }
 .footer-legal { padding: 18px 20px 26px; text-align: center; font-size: 0.95rem; color: #c3cfea; }
 
@@ -652,7 +651,6 @@ main.person { padding-top: 0; }
   .footer-courses, .footer-links nav:first-child { grid-column: 1 / -1; }
   .footer-links nav:first-child { grid-template-columns: 1fr 1fr; column-gap: 28px; }
   .footer-links nav:first-child h2 { grid-column: 1 / -1; margin-bottom: 2px; }
-  .footer-places { grid-template-columns: 1fr; }
   .footer-legal { padding-bottom: 90px; }
   .popup { border-radius: 26px; }
   .frame { padding: 7px; border-radius: 30px; }

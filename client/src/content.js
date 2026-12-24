@@ -13,10 +13,8 @@ export const company = {
   email: 'adminn@empireone.pro',
   phone: '+1 505 575 3870',
   tel: 'tel:+15055753870',
-  whatsappNumber: '0327 2900000',
-  whatsapp: 'https://wa.me/923272900000',
+  whatsapp: 'https://wa.me/15055753870',
   address: '8206 Louisiana Blvd NE, Ste A #11335, Albuquerque, New Mexico 87113, US',
-  office: 'Girls College Rd, Anwar Colony, Bahawalpur 63100', // classes and visits
 };
 
 export const stats = [

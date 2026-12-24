@@ -18,7 +18,7 @@ export const hubs = {
     image: '/img/computer-lab.webp', size: [1180, 664], path: '/courses', crumb: 'Courses', heading: 'Courses in Bahawalpur',
     title: 'IT and Freelancing Courses in Bahawalpur | EmpireOne',
     description: 'IT courses in Bahawalpur (BWP): SEO, freelancing, WordPress, app development, e-commerce, Amazon, graphic design and digital marketing. Ask for the next batch.',
-    intro: 'Practical classes at our Bahawalpur (BWP) office on Girls College Road and online, taught by people who do this work for clients. Open a course to see what you will learn.',
+    intro: 'Practical classes in Bahawalpur (BWP) and online, taught by people who do this work for clients. Open a course to see what you will learn.',
   },
   team: {
     image: '/img/meeting-room.webp', size: [1280, 720], path: '/team', crumb: 'Team', heading: 'The people behind EmpireOne',
@@ -58,17 +58,11 @@ const organization = {
   founder: { '@type': 'Person', name: ceo.name, jobTitle: 'CEO', url: `${SITE}/team/${ceo.slug}` },
   knowsAbout: services.map((s) => s.name),
 };
-// The office where the classes are. This is what local searches in Bahawalpur should find.
-const bahawalpur = {
-  '@type': ['EducationalOrganization', 'LocalBusiness'], '@id': `${SITE}/#bahawalpur`, name: 'EmpireOne Bahawalpur', url: `${SITE}/courses`, image: `${SITE}/img/computer-lab.webp`,
-  telephone: '+92-327-2900000', parentOrganization: { '@id': ORG }, areaServed: { '@type': 'City', name: 'Bahawalpur' },
-  address: { '@type': 'PostalAddress', streetAddress: 'Girls College Rd, Anwar Colony', addressLocality: 'Bahawalpur', addressRegion: 'Punjab', postalCode: '63100', addressCountry: 'PK' },
-};
 
 function schema(page) {
   const url = SITE + page.path;
   const { item } = page;
-  const graph = [organization, bahawalpur];
+  const graph = [organization];
   if (page.type === 'home') graph.push({ '@type': 'WebSite', url, name: 'EmpireOne', publisher: { '@id': ORG } });
   if (page.type === 'service') graph.push({ '@type': 'Service', name: item.name, serviceType: item.name, description: item.description, url, provider: { '@id': ORG }, areaServed: { '@type': 'Country', name: 'Pakistan' } });
   if (page.type === 'course') graph.push({ '@type': 'Course', name: item.name, description: item.description, url, contentLocation: { '@type': 'City', name: 'Bahawalpur', alternateName: 'BWP', containedInPlace: { '@type': 'Country', name: 'Pakistan' } }, provider: { '@type': 'Organization', name: 'EmpireOne', url: `${SITE}/` }, syllabusSections: item.modules.map(([name, description]) => ({ '@type': 'Syllabus', name, description })) });
