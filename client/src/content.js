@@ -10,7 +10,7 @@ export { rating, reviews } from './content/reviews.js';
 
 export const company = {
   legalName: 'Empire One Innovations LLC',
-  email: 'adminn@empireone.pro',
+  email: 'letsrank69@gmail.com',
   phone: '+1 505 575 3870',
   tel: 'tel:+15055753870',
   whatsapp: 'https://wa.me/15055753870',
