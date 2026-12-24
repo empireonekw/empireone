@@ -169,6 +169,34 @@ export function CoursePage({ page }) {
   );
 }
 
+// One card per skill group. Its drawing comes together when the card scrolls into view.
+function Skills({ title, groups }) {
+  const ref = useRef();
+  useEffect(() => {
+    const view = new IntersectionObserver((seen) => seen.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-seen');
+      view.unobserve(e.target);
+    }), { threshold: 0.45 });
+    ref.current.querySelectorAll('.skill').forEach((el) => view.observe(el));
+    return () => view.disconnect();
+  }, []);
+  return (
+    <section className="wrap skills" ref={ref}>
+      <h2 className="title">{title}</h2>
+      <div>
+        {groups.map(([group, list, scene]) => (
+          <div className="skill glass" key={group}>
+            <h3>{group}</h3>
+            <Scene name={scene} />
+            <ul>{list.map((k) => <li key={k}>{k}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function PersonPage({ page }) {
   const p = page.item;
   const first = p.name.split(' ')[0];
@@ -193,10 +221,7 @@ export function PersonPage({ page }) {
         </div>
       </header>
       <section className="wrap about-person"><h2 className="title">About {first}</h2><div>{p.about.map((t) => <p key={t}>{t}</p>)}</div></section>
-      <section className="wrap skills">
-        <h2 className="title">{first}’s skills</h2>
-        <div>{p.skillGroups.map(([group, list]) => <div className="glass" key={group}><h3>{group}</h3><ul>{list.map((k) => <li key={k}>{k}</li>)}</ul></div>)}</div>
-      </section>
+      <Skills title={`${first}’s skills`} groups={p.skillGroups} />
       <Rows title={p.focusTitle} items={p.focus} />
       <Steps title={`How ${first} works`} items={p.approach} />
       <section className="wrap experience">

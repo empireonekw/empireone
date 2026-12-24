@@ -532,12 +532,18 @@ main.person { padding-top: 0; }
 .person dd { font-size: 1.6rem; font-variation-settings: var(--wide); font-weight: 550; }
 .about-person { display: grid; grid-template-columns: 4fr 8fr; gap: 26px clamp(30px, 6vw, 90px); }
 .about-person div { display: grid; gap: 18px; font-size: 1.2rem; color: #d0daf0; max-width: 40em; }
-.skills > div { margin-top: clamp(26px, 4vw, 50px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.skills .glass { padding: 28px 30px 30px; border-radius: 28px; }
-.skills h3 { font-size: 1.35rem; font-weight: 550; font-variation-settings: 'wdth' 114; color: var(--blue-lit); }
-.skills li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 1.08rem; }
-.skills ul { margin-top: 14px; }
-.skills li:last-child { padding-bottom: 0; }
+.skills > div { margin-top: clamp(26px, 4vw, 50px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.skill { display: grid; grid-template-columns: 1fr minmax(150px, 34%); grid-template-rows: auto 1fr; gap: 16px 24px; align-items: center; padding: 28px 28px 28px 32px; border-radius: 30px; overflow: hidden; }
+/* the blue light fades in, a plain background change would jump */
+.skill::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0; transition: opacity 0.45s; background: radial-gradient(70% 110% at 90% 20%, rgb(150 220 255 / 0.5), transparent 70%), linear-gradient(150deg, #1f8dff, #0b5be0 50%, #0a37b4); }
+.skill:hover::after { opacity: 1; }
+.skill h3 { align-self: end; font-size: clamp(1.3rem, 2vw, 1.75rem); font-weight: 550; font-variation-settings: var(--wide); letter-spacing: -0.01em; }
+.skill .scene { grid-column: 2; grid-row: 1 / 3; margin: 0; }
+.skill ul { align-self: start; display: flex; flex-wrap: wrap; gap: 8px; }
+.skill li { padding: 7px 15px; border-radius: 99px; background: rgb(150 195 255 / 0.13); box-shadow: inset 0 0 0 1px rgb(190 215 255 / 0.18); font-size: 1rem; line-height: 1.35; transition: background 0.4s; }
+.skill:hover li { background: rgb(255 255 255 / 0.2); }
+.skill:is(.is-seen, :hover) .scene :is(.m, .gx) { transform: none; }
+.skill:is(.is-seen, :hover) .scene .dr { stroke-dashoffset: 0; }
 .experience ol { margin-top: clamp(24px, 3vw, 44px); }
 .experience li { display: grid; grid-template-columns: 4fr 8fr; gap: 6px clamp(30px, 6vw, 90px); padding: 24px 0; border-top: 1px solid var(--line); }
 .experience b { font-size: clamp(1.7rem, 3vw, 2.6rem); font-weight: 500; font-variation-settings: var(--wide); line-height: 1.1; color: var(--blue-lit); }
@@ -621,7 +627,7 @@ main.person { padding-top: 0; }
   main > .join, .top, .proof, .fit, .ask-grid, .about-person { grid-template-columns: 1fr; }
   .scene-card { width: min(440px, 100%); margin-inline: auto; }
   .steps ol { grid-template-columns: 1fr 1fr; }
-  .skills > div { grid-template-columns: 1fr 1fr; }
+  .skills > div { grid-template-columns: 1fr; }
   .person-top > .wrap { grid-template-columns: 1fr; padding-top: 40px; min-height: 0; gap: 0; }
   .person-text { padding-bottom: 0; }
   .person-top img { height: auto; width: min(420px, 100%); max-width: 100%; margin-top: 10px; }
@@ -635,9 +641,10 @@ main.person { padding-top: 0; }
 }
 @media (max-width: 700px) {
   .skills > div { gap: 12px; }
-  .skills .glass { padding: 20px; border-radius: 22px; }
-  .skills h3 { font-size: 1.12rem; }
-  .skills li { font-size: 0.96rem; line-height: 1.35; }
+  .skill { grid-template-columns: 1fr 104px; grid-template-rows: auto; gap: 14px; padding: 20px; border-radius: 26px; }
+  .skill h3 { align-self: center; }
+  .skill .scene { grid-row: 1; }
+  .skill ul { grid-column: 1 / -1; }
   .rows > div, .steps ol, .join-contact address { grid-template-columns: 1fr; }
   .steps ol { gap: 24px; }
   .steps li { display: grid; grid-template-columns: 54px 1fr; }

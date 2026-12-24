@@ -19,14 +19,14 @@ export const ceo = {
     'His recent work joins the two: turning the research he used to do by hand into software other sellers can use.',
   ],
   skills: ['SEO', 'Etsy', 'Freelancing', 'SaaS'],
-  // Shown as grouped lists on the page.
+  // Group name, skills, and the drawing beside them (names are in components/Scene.jsx).
   skillGroups: [
-    ['Search', ['SEO strategy', 'Keyword research', 'On-page SEO', 'Technical SEO', 'Link building']],
-    ['Etsy', ['Etsy SEO', 'Listing optimization', 'Product research', 'Tags and attributes', 'Shop audits']],
-    ['Marketplaces', ['Amazon', 'Fiverr', 'E-commerce', 'Digital products', 'Product positioning']],
-    ['Research', ['Competitor analysis', 'Search intent', 'Market trends', 'Pricing research']],
-    ['Teaching', ['SEO training', 'Etsy training', 'Freelancing', 'Mentorship']],
-    ['Software', ['SaaS products', 'SEO tools', 'Research automation', 'Product planning']],
+    ['Search', ['SEO strategy', 'Keyword research', 'On-page SEO', 'Technical SEO', 'Link building'], 'seo'],
+    ['Etsy', ['Etsy SEO', 'Listing optimization', 'Product research', 'Tags and attributes', 'Shop audits'], 'etsy'],
+    ['Marketplaces', ['Amazon', 'Fiverr', 'E-commerce', 'Digital products', 'Product positioning'], 'amazon'],
+    ['Research', ['Competitor analysis', 'Search intent', 'Market trends', 'Pricing research'], 'data'],
+    ['Teaching', ['SEO training', 'Etsy training', 'Freelancing', 'Mentorship'], 'freelance'],
+    ['Software', ['SaaS products', 'SEO tools', 'Research automation', 'Product planning'], 'web'],
   ],
   focusTitle: 'What Zafar works on',
   focus: [
@@ -78,14 +78,14 @@ export const team = [
       'Clients get one person who can explain what is happening on the screen, on the server and in the data, in plain language.',
     ],
     skills: ['React', 'Node.js', 'Databases'],
-    // Shown as grouped lists on the page.
+    // Group name, skills, and the drawing beside them (names are in components/Scene.jsx).
     skillGroups: [
-      ['Front end', ['HTML and CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS']],
-      ['Back end', ['Node.js', 'Express', 'REST APIs', 'Sign-in and permissions', 'File uploads']],
-      ['Databases', ['MongoDB', 'MySQL', 'PostgreSQL', 'Data modelling', 'Query tuning']],
-      ['Animation and 3D', ['Three.js', 'GSAP', 'WebGL', 'Scroll effects']],
-      ['Launch', ['Linux servers', 'Docker', 'Nginx', 'Domains and SSL', 'Backups']],
-      ['Working method', ['Git', 'Code review', 'API testing', 'Page speed', 'Technical SEO']],
+      ['Front end', ['HTML and CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS'], 'uiux'],
+      ['Back end', ['Node.js', 'Express', 'REST APIs', 'Sign-in and permissions', 'File uploads'], 'web'],
+      ['Databases', ['MongoDB', 'MySQL', 'PostgreSQL', 'Data modelling', 'Query tuning'], 'data'],
+      ['Animation and 3D', ['Three.js', 'GSAP', 'WebGL', 'Scroll effects'], 'design'],
+      ['Launch', ['Linux servers', 'Docker', 'Nginx', 'Domains and SSL', 'Backups'], 'cyber'],
+      ['Working method', ['Git', 'Code review', 'API testing', 'Page speed', 'Technical SEO'], 'qa'],
     ],
     focusTitle: 'What Shahryar works on',
     focus: [
@@ -126,14 +126,14 @@ export const team = [
       'Six years of building means most problems look familiar: what to buy ready-made, what to write, and what to leave for later.',
     ],
     skills: ['Web products', 'React', 'Launches'],
-    // Shown as grouped lists on the page.
+    // Group name, skills, and the drawing beside them (names are in components/Scene.jsx).
     skillGroups: [
-      ['Front end', ['HTML and CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Responsive design']],
-      ['Back end', ['Node.js', 'Express', 'PHP', 'Laravel', 'REST APIs', 'Background jobs']],
-      ['Databases', ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'Migrations']],
-      ['Stores and CMS', ['WordPress', 'WooCommerce', 'Shopify', 'Custom themes']],
-      ['Integrations', ['Payment gateways', 'Email services', 'Courier APIs', 'Webhooks', 'Analytics']],
-      ['Launch', ['Git', 'Docker', 'Linux servers', 'Staged releases', 'Monitoring']],
+      ['Front end', ['HTML and CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Responsive design'], 'uiux'],
+      ['Back end', ['Node.js', 'Express', 'PHP', 'Laravel', 'REST APIs', 'Background jobs'], 'web'],
+      ['Databases', ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'Migrations'], 'data'],
+      ['Stores and CMS', ['WordPress', 'WooCommerce', 'Shopify', 'Custom themes'], 'ecommerce'],
+      ['Integrations', ['Payment gateways', 'Email services', 'Courier APIs', 'Webhooks', 'Analytics'], 'ghl'],
+      ['Launch', ['Git', 'Docker', 'Linux servers', 'Staged releases', 'Monitoring'], 'cyber'],
     ],
     focusTitle: 'What Moeez works on',
     focus: [
@@ -174,14 +174,14 @@ export const team = [
       'Reports stay short and useful: what was done, what moved, and what happens next.',
     ],
     skills: ['Keyword research', 'On-page SEO', 'Link building'],
-    // Shown as grouped lists on the page.
+    // Group name, skills, and the drawing beside them (names are in components/Scene.jsx).
     skillGroups: [
-      ['Research', ['Keyword research', 'Search intent', 'Competitor analysis', 'Content gaps']],
-      ['On-page', ['Titles and headings', 'Content optimization', 'Internal links', 'Image SEO', 'Structured data']],
-      ['Technical', ['Site audits', 'Indexing', 'Core Web Vitals', 'Redirects', 'XML sitemaps']],
-      ['Off-page', ['Link building', 'Guest posts', 'Outreach', 'Backlink audits']],
-      ['Local and e-commerce', ['Google Business Profile', 'Local pages', 'Product page SEO', 'Category pages']],
-      ['Tools', ['Google Search Console', 'Google Analytics', 'Ahrefs', 'Semrush', 'Screaming Frog']],
+      ['Research', ['Keyword research', 'Search intent', 'Competitor analysis', 'Content gaps'], 'seo'],
+      ['On-page', ['Titles and headings', 'Content optimization', 'Internal links', 'Image SEO', 'Structured data'], 'wordpress'],
+      ['Technical', ['Site audits', 'Indexing', 'Core Web Vitals', 'Redirects', 'XML sitemaps'], 'qa'],
+      ['Off-page', ['Link building', 'Guest posts', 'Outreach', 'Backlink audits'], 'digital'],
+      ['Local and e-commerce', ['Google Business Profile', 'Local pages', 'Product page SEO', 'Category pages'], 'ecommerce'],
+      ['Tools', ['Google Search Console', 'Google Analytics', 'Ahrefs', 'Semrush', 'Screaming Frog'], 'sem'],
     ],
     focusTitle: 'What Ahsan works on',
     focus: [
@@ -222,14 +222,14 @@ export const team = [
       'Front end and back end are planned together, so the screen never waits for data in the wrong shape.',
     ],
     skills: ['Front end', 'APIs', 'Back-end systems'],
-    // Shown as grouped lists on the page.
+    // Group name, skills, and the drawing beside them (names are in components/Scene.jsx).
     skillGroups: [
-      ['Front end', ['HTML and CSS', 'JavaScript', 'React', 'Next.js', 'Reusable components', 'Accessibility']],
-      ['Back end', ['Node.js', 'Express', 'REST APIs', 'Sign-in and roles', 'Validation']],
-      ['Databases', ['MongoDB', 'PostgreSQL', 'MySQL', 'Indexes', 'Backups']],
-      ['Mobile', ['React Native', 'Push notifications', 'Offline storage', 'App APIs']],
-      ['Security', ['Access control', 'Input checks', 'Rate limits', 'Secure sessions']],
-      ['Working method', ['Git', 'Automated tests', 'Postman', 'Error tracking', 'Documentation']],
+      ['Front end', ['HTML and CSS', 'JavaScript', 'React', 'Next.js', 'Reusable components', 'Accessibility'], 'uiux'],
+      ['Back end', ['Node.js', 'Express', 'REST APIs', 'Sign-in and roles', 'Validation'], 'web'],
+      ['Databases', ['MongoDB', 'PostgreSQL', 'MySQL', 'Indexes', 'Backups'], 'data'],
+      ['Mobile', ['React Native', 'Push notifications', 'Offline storage', 'App APIs'], 'app'],
+      ['Security', ['Access control', 'Input checks', 'Rate limits', 'Secure sessions'], 'cyber'],
+      ['Working method', ['Git', 'Automated tests', 'Postman', 'Error tracking', 'Documentation'], 'qa'],
     ],
     focusTitle: 'What Faizan works on',
     focus: [
