@@ -52,17 +52,23 @@ const notFound = { type: 'missing', path: null, title: 'Page not found | EmpireO
 export const findPage = (path) => pages.find((p) => p.path === (path.replace(/index\.html$/, '').replace(/\/+$/, '') || '/')) || notFound;
 
 const organization = {
-  '@type': ['ProfessionalService', 'EducationalOrganization'], '@id': ORG, name: 'EmpireOne', url: `${SITE}/`, image: `${SITE}/img/meeting-room.webp`, logo: `${SITE}/logo.png`,
-  telephone: '+92-327-2900000', email: company.email, areaServed: { '@type': 'Country', name: 'Pakistan' },
-  address: { '@type': 'PostalAddress', streetAddress: 'Girls College Rd, Anwar Colony', addressLocality: 'Bahawalpur', addressRegion: 'Punjab', postalCode: '63100', addressCountry: 'PK' },
+  '@type': ['Organization', 'ProfessionalService'], '@id': ORG, name: 'EmpireOne', legalName: company.legalName, url: `${SITE}/`, image: `${SITE}/img/meeting-room.webp`, logo: `${SITE}/logo.png`,
+  telephone: '+1-505-575-3870', email: company.email, areaServed: { '@type': 'Country', name: 'Pakistan' },
+  address: { '@type': 'PostalAddress', streetAddress: '8206 Louisiana Blvd NE, Ste A #11335', addressLocality: 'Albuquerque', addressRegion: 'NM', postalCode: '87113', addressCountry: 'US' },
   founder: { '@type': 'Person', name: ceo.name, jobTitle: 'CEO', url: `${SITE}/team/${ceo.slug}` },
   knowsAbout: services.map((s) => s.name),
+};
+// The office where the classes are. This is what local searches in Bahawalpur should find.
+const bahawalpur = {
+  '@type': ['EducationalOrganization', 'LocalBusiness'], '@id': `${SITE}/#bahawalpur`, name: 'EmpireOne Bahawalpur', url: `${SITE}/courses`, image: `${SITE}/img/computer-lab.webp`,
+  telephone: '+92-327-2900000', parentOrganization: { '@id': ORG }, areaServed: { '@type': 'City', name: 'Bahawalpur' },
+  address: { '@type': 'PostalAddress', streetAddress: 'Girls College Rd, Anwar Colony', addressLocality: 'Bahawalpur', addressRegion: 'Punjab', postalCode: '63100', addressCountry: 'PK' },
 };
 
 function schema(page) {
   const url = SITE + page.path;
   const { item } = page;
-  const graph = [organization];
+  const graph = [organization, bahawalpur];
   if (page.type === 'home') graph.push({ '@type': 'WebSite', url, name: 'EmpireOne', publisher: { '@id': ORG } });
   if (page.type === 'service') graph.push({ '@type': 'Service', name: item.name, serviceType: item.name, description: item.description, url, provider: { '@id': ORG }, areaServed: { '@type': 'Country', name: 'Pakistan' } });
   if (page.type === 'course') graph.push({ '@type': 'Course', name: item.name, description: item.description, url, contentLocation: { '@type': 'City', name: 'Bahawalpur', alternateName: 'BWP', containedInPlace: { '@type': 'Country', name: 'Pakistan' } }, provider: { '@type': 'Organization', name: 'EmpireOne', url: `${SITE}/` }, syllabusSections: item.modules.map(([name, description]) => ({ '@type': 'Syllabus', name, description })) });

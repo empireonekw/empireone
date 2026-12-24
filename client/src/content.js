@@ -9,11 +9,14 @@ export { ceo, team } from './content/team.js';
 export { rating, reviews } from './content/reviews.js';
 
 export const company = {
-  phone: '0327 2900000',
-  email: 'letsrank69@gmail.com',
-  tel: 'tel:+923272900000',
+  legalName: 'Empire One Innovations LLC',
+  email: 'admin@empireone.pro',
+  phone: '+1 505 575 3870',
+  tel: 'tel:+15055753870',
+  whatsappNumber: '0327 2900000',
   whatsapp: 'https://wa.me/923272900000',
-  address: 'Girls College Rd, Anwar Colony, Bahawalpur 63100',
+  address: '8206 Louisiana Blvd NE, Ste A #11335, Albuquerque, New Mexico 87113, US',
+  office: 'Girls College Rd, Anwar Colony, Bahawalpur 63100', // classes and visits
 };
 
 export const stats = [

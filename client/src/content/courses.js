@@ -246,7 +246,7 @@ export const courses = [
 
 // Shown on every course page after the course's own question.
 export const courseFaqs = [
-  ['Where in Bahawalpur are the classes?', 'At our office on Girls College Rd, Anwar Colony, Bahawalpur (BWP) 63100. Call 0327 2900000 before your first visit and we will tell you when the room is open.'],
+  ['Where in Bahawalpur are the classes?', 'At our office on Girls College Rd, Anwar Colony, Bahawalpur (BWP) 63100. WhatsApp 0327 2900000 before your first visit and we will tell you when the room is open.'],
   ['How long is the course and what does it cost?', 'Batches, timings and fees change during the year. Send the form or a WhatsApp message and we will tell you the next start date and the fee.'],
   ['Can I join online?', 'We teach in person at our Bahawalpur office and online. Tell us which you prefer.'],
 ];

@@ -131,9 +131,8 @@ export function Journey() {
 export function Training() {
   const ref = useRef();
   useMotion(ref, () => {
-    gsap.utils.toArray('.photo').forEach((p, i) => {
-      gsap.fromTo(p, { y: 40 + i * 30 }, { y: -i * 24, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
-    });
+    // The frames stay in line. Only the pictures inside them drift.
+    gsap.utils.toArray('.photo img').forEach((p) => gsap.fromTo(p, { scale: 1.12, yPercent: -4 }, { scale: 1.12, yPercent: 4, ease: 'none', scrollTrigger: { trigger: p.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.6 } }));
   });
   return (
     <section id="training" className="wrap training" ref={ref}>
@@ -142,9 +141,11 @@ export function Training() {
         <p>The office doubles as a classroom. Students learn SEO, Etsy and freelancing from people who do that work for clients the rest of the week.</p>
         <Button href="/courses">See all courses</Button>
       </div>
-      <div className="photo photo-a"><Pic src="/img/classroom.webp" width={1280} height={720} sizes="(max-width: 700px) 92vw, 760px" alt="Classroom with laptops ready at the EmpireOne office in Bahawalpur" loading="lazy" /></div>
-      <div className="photo photo-b"><Pic src="/img/reception.webp" width={550} height={688} sizes="(max-width: 700px) 46vw, 420px" alt="Reception desk and waiting area at the office" loading="lazy" /></div>
-      <div className="photo photo-c"><Pic src="/img/training-room.webp" width={1198} height={674} sizes="(max-width: 700px) 460px, 800px" alt="Training room with a laptop at every seat" loading="lazy" /></div>
+      <div className="training-photos">
+        <div className="photo"><Pic src="/img/classroom.webp" width={1280} height={720} sizes="(max-width: 700px) 92vw, 720px" alt="Classroom with laptops ready at the EmpireOne office in Bahawalpur" loading="lazy" /></div>
+        <div className="photo"><Pic src="/img/reception.webp" width={550} height={688} sizes="(max-width: 700px) 46vw, 360px" alt="Reception desk and waiting area at the office" loading="lazy" /></div>
+        <div className="photo"><Pic src="/img/training-room.webp" width={1198} height={674} sizes="(max-width: 700px) 46vw, 400px" alt="Training room with a laptop at every seat" loading="lazy" /></div>
+      </div>
     </section>
   );
 }

@@ -80,7 +80,7 @@ const Office = ({ title, text, photos }) => (
     <div>
       <h2 className="title">{title}</h2>
       <p>{text}</p>
-      <address>{company.address}<a href={company.tel}>{company.phone}</a></address>
+      <address>{company.office}<a href={company.whatsapp} target="_blank" rel="noopener">WhatsApp {company.whatsappNumber}</a></address>
     </div>
     {photos.map(([name, alt, w, h]) => <div className="photo" key={name}><Pic src={`/img/${name}.webp`} alt={alt} width={w} height={h} sizes="(max-width: 900px) 440px, 700px" loading="lazy" /></div>)}
   </section>
@@ -97,7 +97,7 @@ const Closing = ({ title, text, action, ...data }) => (
       <p>{text}</p>
       <div className="actions">
         <Button type="button" data-popup="contact" {...data}>{action}</Button>
-        <a className="outline" href={company.whatsapp} target="_blank" rel="noopener">WhatsApp {company.phone}</a>
+        <a className="outline" href={company.whatsapp} target="_blank" rel="noopener">WhatsApp {company.whatsappNumber}</a>
       </div>
     </div>
   </section>

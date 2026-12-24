@@ -9,9 +9,10 @@ export default function Join() {
         <h2>Tell us what you want to build</h2>
         <address>
           <a href={company.tel}><small>Call</small>{company.phone}</a>
-          <a href={company.whatsapp} target="_blank" rel="noopener"><small>WhatsApp</small>Message us</a>
-          <a href={`mailto:${company.email}`}><small>Email</small>{company.email}</a>
-          <p><small>Visit</small>{company.address}</p>
+          <a href={company.whatsapp} target="_blank" rel="noopener"><small>WhatsApp</small>{company.whatsappNumber}</a>
+          <a className="join-wide" href={`mailto:${company.email}`}><small>Email</small>{company.email}</a>
+          <p><small>{company.legalName}</small>{company.address}</p>
+          <p><small>Bahawalpur office and classes</small>{company.office}</p>
         </address>
         <Button type="button" data-popup="contact">Send a message</Button>
       </section>
