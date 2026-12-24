@@ -1,0 +1,7 @@
+www.empireone.pk {
+	redir https://empireone.pk{uri} permanent
+}
+
+empireone.pk {
+	reverse_proxy 127.0.0.1:{$APP_PORT}
+}

@@ -1,0 +1,36 @@
+name: empireone
+
+# The database is not part of this file. MONGODB_URI points to the MongoDB on this server (see deploy/DATABASE.md).
+# Both services use the server's own network, so 127.0.0.1 here is the server itself.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      MONGODB_URI: ${MONGODB_URI:?add it to /opt/empireone/.env}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?run deploy/deploy.sh, which creates this}
+      HOST: 127.0.0.1
+      PORT: ${APP_PORT:-5050}
+      TRUST_PROXY: 1
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:' + process.env.PORT + '/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  # Started only when nothing else on the server uses port 80. Gets the HTTPS certificate by itself.
+  caddy:
+    image: caddy:2
+    profiles: ["web"]
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      APP_PORT: ${APP_PORT:-5050}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    depends_on: [app]
+
+volumes:
+  caddy:

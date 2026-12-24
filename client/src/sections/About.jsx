@@ -1,0 +1,148 @@
+import { useRef, useState } from 'react';
+import { Button, Pic } from '../components/ui.jsx';
+import { ceo, journey, team } from '../content.js';
+import { gsap, useMotion } from '../lib/motion.js';
+
+const people = [...team, ceo];
+
+// Scroll once to meet Zafar, keep scrolling and the team steps out from behind him.
+export function About() {
+  const ref = useRef();
+  const [active, setActive] = useState(null);
+  useMotion(ref, (el) => {
+    el.classList.add('is-live');
+    const small = () => innerWidth <= 900;
+    const stage = el.querySelector('.stage');
+    const tl = gsap.timeline({
+      defaults: { ease: 'power2.inOut' },
+      scrollTrigger: { trigger: el, start: 'top top', end: '+=240%', pin: true, scrub: 0.8, invalidateOnRefresh: true },
+    });
+    tl.fromTo('.about-name', { yPercent: 12 }, { yPercent: -6, duration: 1, ease: 'none' }, 0)
+      .to('.about-ceo', { opacity: 0, y: -40, duration: 0.35 }, 0.8)
+      .set('.about-ceo', { visibility: 'hidden' })
+      .to('.about-name', { opacity: 0, duration: 0.3 }, 0.8)
+      // Zafar steps back a little so everyone fits in the frame.
+      .fromTo('.ceo', { xPercent: -50, x: 0, y: 0, scale: 1 }, { y: () => (small() ? stage.clientHeight * -0.14 : 0), scale: () => (small() ? 0.62 : 0.86), duration: 0.6 }, 0.9)
+      .from('.member', { left: '50%', scale: 0.8, opacity: 0, stagger: { each: 0.08, from: 'center' }, duration: 0.7 }, 0.95)
+      .fromTo('.about-title', { opacity: 0, yPercent: 40 }, { opacity: 1, yPercent: 0, duration: 0.5 }, 1.1)
+      .fromTo('.plate', { opacity: 0, y: 40, visibility: 'hidden' }, { opacity: 1, y: 0, visibility: 'visible', stagger: 0.06, duration: 0.35 }, 1.4)
+      .fromTo('.ceo-hit', { visibility: 'hidden' }, { visibility: 'visible', duration: 0.01 }, 1.6)
+      .to({}, { duration: 0.6 });
+    return () => el.classList.remove('is-live');
+  });
+
+  // Pointing at a person darkens their photo and opens their info. A click opens their page.
+  // On a touch screen the first tap opens the info and the second one opens the page.
+  const opened = useRef(false);
+  const current = useRef(null);
+  const show = (i) => { current.current = i; setActive(i); };
+  const personAt = (e) => {
+    const hit = e.target.closest('[data-person]');
+    return hit ? Number(hit.dataset.person) : null;
+  };
+  const point = (e) => {
+    const i = personAt(e);
+    opened.current = current.current === i;
+    show(i);
+  };
+  const click = (e) => {
+    const i = personAt(e);
+    if (i === null) return;
+    if (e.nativeEvent.pointerType === 'touch' && !opened.current) return e.preventDefault();
+    if (!e.target.closest('a')) window.location.assign(`/team/${people[i].slug}`);
+  };
+  const state = (i) => (active === i ? 'is-on' : '');
+  const at = (i) => ({ '--at': `${[11, 29, 71, 89, 50][i]}%` });
+  const stage = {
+    onPointerOver: point,
+    onPointerLeave: (e) => { if (e.pointerType !== 'touch') show(null); },
+    onFocus: (e) => show(personAt(e)),
+    onBlur: () => show(null),
+    onClick: click,
+  };
+  return (
+    <section id="about" className="about" ref={ref}>
+      <p className="about-name" aria-hidden="true">Zafar<br />Ali</p>
+      <div className="stage" {...stage}>
+        <h2 className="about-title">Our team</h2>
+        {team.map((m, i) => (
+          <div className={`member ${i % 3 ? 'is-inner' : ''} ${state(i)}`} key={m.name} style={at(i)} data-person={i}>
+            <Pic src={m.photo} alt={`${m.name}, ${m.role}`} width={720} height={900} sizes="(max-width: 900px) 230px, 360px" loading="lazy" />
+          </div>
+        ))}
+        <Pic className={`ceo ${state(4)}`} src={ceo.photo} alt="Zafar Ali, CEO of EmpireOne" width={1104} height={1424} sizes="(max-width: 900px) 420px, 660px" loading="lazy" />
+        <div className="ceo-hit" data-person={4} />
+        <ul className="plates">
+          {people.map((m, i) => (
+            <li className={`plate glass ${i === 4 ? 'plate-ceo' : ''} ${state(i)}`} key={m.name} style={at(i)} data-person={i}>
+              <div className="plate-more">
+                <div>
+                  <b>{m.years}</b>
+                  <p>{m.short}</p>
+                  <ul>{m.skills.slice(0, 3).map((k) => <li key={k}>{k}</li>)}</ul>
+                </div>
+              </div>
+              <h3><a href={`/team/${m.slug}`}>{m.name}</a></h3>
+              <p>{i === 4 ? 'CEO' : m.role}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="about-card about-ceo glass">
+        <h2>{ceo.name}</h2>
+        <p className="role">{ceo.role}</p>
+        <p>{ceo.bio}</p>
+        <ul>{ceo.skills.map((s) => <li key={s}>{s}</li>)}</ul>
+        <a className="outline" href={`/team/${ceo.slug}`}>Read Zafar’s profile</a>
+      </div>
+    </section>
+  );
+}
+
+export function Journey() {
+  const ref = useRef();
+  useMotion(ref, (el) => {
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 800px)', () => {
+      const track = el.querySelector('.track');
+      const distance = () => track.scrollWidth - el.clientWidth;
+      el.classList.add('is-live');
+      gsap.to(track, { x: () => -distance(), ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: () => `+=${distance()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true } });
+      gsap.fromTo('.rail i', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: () => `+=${distance()}`, scrub: 0.6 } });
+      return () => el.classList.remove('is-live');
+    });
+    return () => mm.revert();
+  });
+  return (
+    <section className="journey" ref={ref} aria-label="Zafar's journey">
+      <h2 className="title">Nine years<br />in search</h2>
+      <ol className="track">
+        {journey.map(([year, title, text]) => (
+          <li key={year + title}><b>{year}</b><h3>{title}</h3><p>{text}</p></li>
+        ))}
+        <li className="rail" aria-hidden="true"><i /></li>
+      </ol>
+    </section>
+  );
+}
+
+export function Training() {
+  const ref = useRef();
+  useMotion(ref, () => {
+    gsap.utils.toArray('.photo').forEach((p, i) => {
+      gsap.fromTo(p, { y: 40 + i * 30 }, { y: -i * 24, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+    });
+  });
+  return (
+    <section id="training" className="wrap training" ref={ref}>
+      <div className="training-text">
+        <h2 className="title">We teach what we do</h2>
+        <p>The office doubles as a classroom. Students learn SEO, Etsy and freelancing from people who do that work for clients the rest of the week.</p>
+        <Button href="/courses">See all courses</Button>
+      </div>
+      <div className="photo photo-a"><Pic src="/img/classroom.webp" width={1280} height={720} sizes="(max-width: 700px) 92vw, 760px" alt="Classroom with laptops ready at the EmpireOne office in Bahawalpur" loading="lazy" /></div>
+      <div className="photo photo-b"><Pic src="/img/reception.webp" width={550} height={688} sizes="(max-width: 700px) 46vw, 420px" alt="Reception desk and waiting area at the office" loading="lazy" /></div>
+      <div className="photo photo-c"><Pic src="/img/training-room.webp" width={1198} height={674} sizes="(max-width: 700px) 460px, 800px" alt="Training room with a laptop at every seat" loading="lazy" /></div>
+    </section>
+  );
+}

@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-ssr
+.env
+.data
+.DS_Store
+*.log
+# made by client/images.mjs
+client/public/img/sm
