@@ -15,6 +15,8 @@ export function About() {
     const stage = el.querySelector('.stage');
     const tl = gsap.timeline({
       defaults: { ease: 'power2.inOut' },
+      // Until the team has stepped out, everyone is still behind Zafar and only he can be clicked.
+      onUpdate() { el.classList.toggle('is-team', this.time() > 1.4); },
       scrollTrigger: { trigger: el, start: 'top top', end: '+=240%', pin: true, scrub: 0.8, invalidateOnRefresh: true },
     });
     tl.fromTo('.about-name', { yPercent: 12 }, { yPercent: -6, duration: 1, ease: 'none' }, 0)
@@ -26,9 +28,8 @@ export function About() {
       .from('.member', { left: '50%', scale: 0.8, opacity: 0, stagger: { each: 0.08, from: 'center' }, duration: 0.7 }, 0.95)
       .fromTo('.about-title', { opacity: 0, yPercent: 40 }, { opacity: 1, yPercent: 0, duration: 0.5 }, 1.1)
       .fromTo('.plate', { opacity: 0, y: 40, visibility: 'hidden' }, { opacity: 1, y: 0, visibility: 'visible', stagger: 0.06, duration: 0.35 }, 1.4)
-      .fromTo('.ceo-hit', { visibility: 'hidden' }, { visibility: 'visible', duration: 0.01 }, 1.6)
       .to({}, { duration: 0.6 });
-    return () => el.classList.remove('is-live');
+    return () => el.classList.remove('is-live', 'is-team');
   });
 
   // Pointing at a person darkens their photo and opens their info. A click opens their page.
@@ -48,7 +49,8 @@ export function About() {
   const click = (e) => {
     const i = personAt(e);
     if (i === null) return;
-    if (e.nativeEvent.pointerType === 'touch' && !opened.current) return e.preventDefault();
+    const alone = ref.current.matches('.is-live:not(.is-team)');
+    if (e.nativeEvent.pointerType === 'touch' && !opened.current && !alone) return e.preventDefault();
     if (!e.target.closest('a')) window.location.assign(`/team/${people[i].slug}`);
   };
   const state = (i) => (active === i ? 'is-on' : '');

@@ -214,6 +214,9 @@ main > #services { padding-top: 0; }
 .member.is-on img { transform: translateY(-2%) scale(1.05); filter: brightness(0.3) saturate(0.6); }
 .ceo { transition: filter 0.4s; }
 .ceo.is-on { filter: brightness(0.3) saturate(0.6); }
+.about.is-live:not(.is-team) .ceo.is-on { filter: drop-shadow(0 0 60px rgb(10 120 255 / 0.35)); }
+.about.is-live:not(.is-team) .member { pointer-events: none; }
+.about.is-live:not(.is-team) .ceo-hit { width: min(520px, 90%); height: 94%; }
 .ceo-hit { position: absolute; z-index: 2; bottom: 0; left: 50%; width: 19%; height: 92%; transform: translateX(-50%); cursor: pointer; }
 .plate { position: absolute; z-index: 5; bottom: 25%; left: calc(var(--at) - 8.5%); width: 17%; padding: 14px 18px; border-radius: 20px; transition: background 0.4s; cursor: pointer; }
 .plate h3 { font-size: 1.12rem; font-weight: 600; }
@@ -245,6 +248,7 @@ main > #services { padding-top: 0; }
   .member { z-index: 1; top: 25%; height: 34%; }
   .member.is-inner { z-index: 0; top: 10%; }
   .member.is-inner.is-on { z-index: 1; }
+  .ceo-hit { width: 38%; height: 56%; }
   .plates { position: absolute; z-index: 5; bottom: 7%; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 62px; gap: 8px; align-items: end; }
   .plate-ceo { grid-column: 1 / -1; order: -1; justify-self: center; min-width: 50%; text-align: center; }
   .plate { position: relative; bottom: auto; left: auto; width: auto; padding: 10px 14px; border-radius: 16px; }
