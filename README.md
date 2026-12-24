@@ -34,21 +34,34 @@ To add a team member: put a cutout photo (transparent PNG or WebP) in `client/pu
 
 Open `/admin` and enter the `ADMIN_TOKEN`. In development it is in `server/.env`.
 
-## Put it online (Contabo VPS)
+## Put it online
 
-You need a Contabo VPS or VDS running Ubuntu or Debian, and its IP address and root password from Contabo's email.
+The live site runs on our server with PM2, nginx and the server's own MongoDB, behind Cloudflare.
 
-First set up MongoDB on the server with [deploy/DATABASE.md](deploy/DATABASE.md). Then run this from your computer:
+Commit your changes, then run this on your computer:
 
 ```bash
-./deploy/deploy.sh root@YOUR_SERVER_IP
+npm run deploy
 ```
 
-The first run asks for the MongoDB connection string and saves it in `/opt/empireone/.env` on the server. It installs Docker if needed and starts the site. It does not touch other sites or databases on the server. Run the same command again to publish changes.
+It sends your commits to GitHub and updates the live site. The first run also sets up the database, the settings, nginx and the start after a reboot. If a new version does not come up, the previous one is put back.
 
-Then, in Cloudflare, point the `A` records for `empireone.pk` and `www` at the server's IP, set to "DNS only".
+It needs two files in this folder, which stay on your computer (git ignores them):
 
-The live inbox password is `ADMIN_TOKEN` in `/opt/empireone/.env` on the server.
+- `.deploy-host`: the server login, for example `root@203.0.113.5`
+- `.env.local`: `ADMIN_TOKEN=...`, the password for `/admin` (16 characters or more). Without it the server makes a random one.
+
+You can also update from a terminal on the server:
+
+```bash
+bash /www/wwwroot/empireone.pk/scripts/deploy.sh
+```
+
+In Cloudflare, point the `A` record `@` at the server's IP and the `CNAME` `www` at `empireone.pk`, both proxied (orange cloud), with SSL/TLS mode "Full".
+
+The live settings are in `/www/wwwroot/empireone.pk/server/.env` on the server. Never commit passwords: this repository is public.
+
+The `deploy` folder, `Dockerfile` and `compose.yml` are for a separate server with Docker. Do not use them on the live server.
 
 ## Tests
 

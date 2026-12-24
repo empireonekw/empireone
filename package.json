@@ -10,7 +10,8 @@
     "dev": "concurrently -k -n api,web -c blue,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client",
     "start": "npm run start -w server",
-    "test": "npm test -w server"
+    "test": "npm test -w server",
+    "deploy": "node scripts/deploy.mjs"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"
