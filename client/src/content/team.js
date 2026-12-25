@@ -115,7 +115,7 @@ export const team = [
     role: 'Full-stack developer',
     job: 'Full-stack developer',
     years: '4+ years',
-    photo: '/img/team-shahryar-zafar.webp',
+    photo: '/img/team-shahryar.webp',
     size: [720, 900],
     short: 'Builds web apps from the interface down to the database.',
     title: 'Shahryar Zafar, Full-Stack Developer | EmpireOne',
