@@ -22,9 +22,9 @@ export const hubs = {
   },
   team: {
     image: '/img/meeting-room.webp', size: [1280, 720], path: '/team', crumb: 'Team', heading: 'The people behind EmpireOne',
-    title: 'Our Team: Developers and SEO Experts | EmpireOne',
-    description: 'Meet the EmpireOne team in Bahawalpur: CEO and SEO consultant Zafar Ali, full-stack developers and SEO experts.',
-    intro: 'Developers and search specialists working from one office in Bahawalpur.',
+    title: 'Our Team: Developers, SEO and Etsy Experts | EmpireOne',
+    description: 'Meet the EmpireOne team in Bahawalpur: CEO and SEO consultant Zafar Ali, full-stack developers, and SEO, Etsy and Fiverr experts.',
+    intro: 'Developers, search specialists and marketplace experts working from one office in Bahawalpur.',
   },
 };
 

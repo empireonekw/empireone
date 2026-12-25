@@ -4,6 +4,7 @@ import { ceo, journey, team } from '../content.js';
 import { gsap, useMotion } from '../lib/motion.js';
 
 const people = [...team, ceo];
+const CEO = team.length;
 
 // Scroll once to meet Zafar, keep scrolling and the team steps out from behind him.
 export function About() {
@@ -54,7 +55,8 @@ export function About() {
     if (!e.target.closest('a')) window.location.assign(`/team/${people[i].slug}`);
   };
   const state = (i) => (active === i ? 'is-on' : '');
-  const at = (i) => ({ '--at': `${[11, 29, 71, 89, 50][i]}%` });
+  // Photos stand close together like a group picture. The name plates under them share the full width evenly.
+  const plateAt = (i) => ({ '--at': `${(100 / people.length) * ((i === CEO ? CEO / 2 : i < CEO / 2 ? i : i + 1) + 0.5)}%` });
   const stage = {
     onPointerOver: point,
     onPointerLeave: (e) => { if (e.pointerType !== 'touch') show(null); },
@@ -68,15 +70,15 @@ export function About() {
       <div className="stage" {...stage}>
         <h2 className="about-title">Our team</h2>
         {team.map((m, i) => (
-          <div className={`member ${i % 3 ? 'is-inner' : ''} ${state(i)}`} key={m.name} style={at(i)} data-person={i}>
+          <div className={`member member-${i + 1} ${state(i)}`} key={m.name} data-person={i}>
             <Pic src={m.photo} alt={`${m.name}, ${m.role}`} width={720} height={900} sizes="(max-width: 900px) 230px, 360px" loading="lazy" />
           </div>
         ))}
-        <Pic className={`ceo ${state(4)}`} src={ceo.photo} alt="Zafar Ali, CEO of EmpireOne" width={1104} height={1424} sizes="(max-width: 900px) 420px, 660px" loading="lazy" />
-        <div className="ceo-hit" data-person={4} />
+        <Pic className={`ceo ${state(CEO)}`} src={ceo.photo} alt="Zafar Ali, CEO of EmpireOne" width={1104} height={1424} sizes="(max-width: 900px) 420px, 660px" loading="lazy" />
+        <div className="ceo-hit" data-person={CEO} />
         <ul className="plates">
           {people.map((m, i) => (
-            <li className={`plate glass ${i === 4 ? 'plate-ceo' : ''} ${state(i)}`} key={m.name} style={at(i)} data-person={i}>
+            <li className={`plate glass ${i === CEO ? 'plate-ceo' : ''} ${state(i)}`} key={m.name} style={plateAt(i)} data-person={i}>
               <div className="plate-more">
                 <div>
                   <b>{m.years}</b>
@@ -85,7 +87,7 @@ export function About() {
                 </div>
               </div>
               <h3><a href={`/team/${m.slug}`}>{m.name}</a></h3>
-              <p>{i === 4 ? 'CEO' : m.role}</p>
+              <p>{m.job}</p>
             </li>
           ))}
         </ul>

@@ -58,9 +58,57 @@ export const ceo = {
   services: ['seo', 'etsy-seo', 'ecommerce'],
 };
 
-// From left to right on the home page: two on Zafar's left, two on his right.
+// From left to right on the home page: three on Zafar's left, three on his right.
 // Photos are cutouts (transparent WebP, 720 x 900) in client/public/img.
 export const team = [
+  {
+    slug: 'kamran',
+    name: 'Kamran',
+    role: 'Fiverr expert',
+    job: 'Fiverr expert',
+    years: '3+ years',
+    photo: '/img/team-kamran.webp',
+    size: [720, 900],
+    short: 'Sets up Fiverr gigs that get found, ordered and reviewed.',
+    title: 'Kamran, Fiverr Expert in Bahawalpur | EmpireOne',
+    description: 'Kamran is a Fiverr expert at EmpireOne in Bahawalpur with 3+ years of experience in gig SEO, seller profiles, buyer messages and order management.',
+    about: [
+      'Kamran is a Fiverr expert at EmpireOne with more than three years of experience on the platform. The work covers the whole seller account: the profile, the gigs, the buyer messages and the orders.',
+      'A gig has to do two jobs. It must show up when a buyer searches, and it must convince that buyer in a few seconds. Each title, image and package is written with both in mind.',
+      'After the order comes in, clear updates and on-time delivery bring the review that helps the next buyer decide.',
+    ],
+    skills: ['Gig SEO', 'Buyer messages', 'Order management'],
+    // Group name, skills, and the drawing beside them (names are in components/Scene.jsx).
+    skillGroups: [
+      ['Gig SEO', ['Fiverr keyword research', 'Gig titles', 'Tags and categories', 'Gig ranking', 'Competitor gigs'], 'seo'],
+      ['Seller profile', ['Profile writing', 'Portfolio', 'Skills and tests', 'Seller levels'], 'freelance'],
+      ['Gig design', ['Gig images', 'Gig video planning', 'Packages and pricing', 'Gig extras'], 'design'],
+      ['Buyers', ['Buyer requests', 'Custom offers', 'Clear messages', 'Repeat clients'], 'social'],
+      ['Orders', ['Order management', 'On-time delivery', 'Revisions', 'Reviews'], 'qa'],
+      ['Growth', ['Fiverr Ads', 'Analytics', 'New gig ideas', 'Account health'], 'sem'],
+    ],
+    focusTitle: 'What Kamran works on',
+    focus: [
+      ['New seller accounts', 'A complete profile and first gigs, ready for buyers.'],
+      ['Gigs that get no orders', 'Finding out whether the problem is search, images, price or wording.'],
+      ['Packages and pricing', 'Three clear options, so a buyer can choose without asking.'],
+      ['Buyer communication', 'Quick, polite replies that turn questions into orders.'],
+      ['Order handling', 'Requirements, deadlines and revisions kept under control.'],
+      ['Account health', 'Response rate, delivery and reviews watched every week.'],
+    ],
+    approach: [
+      ['Research', 'See what buyers search for and which gigs already win.'],
+      ['Set up', 'Write the profile and build the gigs around those searches.'],
+      ['Deliver', 'Answer fast, keep deadlines and ask for feedback.'],
+      ['Improve', 'Check views, clicks and orders, then change one thing at a time.'],
+    ],
+    experienceTitle: 'Experience',
+    experience: [
+      ['Now', 'Fiverr expert, EmpireOne', 'Gig setup, seller accounts and order management.'],
+      ['3+ years', 'Fiverr selling', 'Gig SEO, buyer communication and account growth.'],
+    ],
+    services: ['seo', 'ecommerce', 'ui-ux-design'],
+  },
   {
     slug: 'shahryar-zafar',
     name: 'Shahryar Zafar',
@@ -252,5 +300,53 @@ export const team = [
       ['3+ years', 'Web development', 'Front-end and back-end development for the web.'],
     ],
     services: ['web-development', 'app-development', 'cybersecurity'],
+  },
+  {
+    slug: 'yasir',
+    name: 'Yasir',
+    role: 'Etsy SEO expert and store manager',
+    job: 'Etsy SEO expert',
+    years: '3+ years',
+    photo: '/img/team-yasir.webp',
+    size: [720, 900],
+    short: 'Ranks Etsy listings and runs the store behind them.',
+    title: 'Yasir, Etsy SEO Expert and Store Manager | EmpireOne',
+    description: 'Yasir is an Etsy SEO expert and store manager at EmpireOne in Bahawalpur with 3+ years of experience in listings, keywords and daily shop management.',
+    about: [
+      'Yasir is an Etsy SEO expert and store manager at EmpireOne with more than three years of experience. The role joins two jobs that depend on each other: getting listings found, and running the shop well once orders arrive.',
+      'On the search side that means keywords, titles, tags and attributes. On the store side it means stock, orders, messages and reviews.',
+      'Because the same person sees both, a slow listing or a repeated buyer question gets fixed at the source.',
+    ],
+    skills: ['Etsy SEO', 'Listings', 'Store management'],
+    // Group name, skills, and the drawing beside them (names are in components/Scene.jsx).
+    skillGroups: [
+      ['Etsy SEO', ['Keyword research', 'Titles', '13 tags', 'Attributes', 'Listing ranking'], 'etsy'],
+      ['Store management', ['Daily shop tasks', 'Inventory', 'Shop sections', 'Policies', 'Sales and coupons'], 'ecommerce'],
+      ['Orders', ['Order processing', 'Shipping profiles', 'Tracking', 'Refunds and cases'], 'amazon'],
+      ['Product research', ['Trends', 'Competitor shops', 'Pricing', 'Seasonal products'], 'seo'],
+      ['Customers', ['Buyer messages', 'Reviews', 'Custom orders', 'Problem solving'], 'social'],
+      ['Tools', ['RankKW', 'Etsy Shop Manager', 'Etsy Ads', 'Shop stats', 'Spreadsheets'], 'sem'],
+    ],
+    focusTitle: 'What Yasir works on',
+    focus: [
+      ['Listing optimization', 'Titles, tags, attributes and photos improved in small batches.'],
+      ['Daily store management', 'Stock, orders, messages and renewals handled on time.'],
+      ['Shop audits', 'A list of what holds the shop back, with the quick wins first.'],
+      ['Product research', 'What is selling, at what price, and where there is still room.'],
+      ['Etsy Ads', 'Budgets on listings that earn, and off the ones that do not.'],
+      ['Customer care', 'Fast answers and fair solutions that protect the shop rating.'],
+    ],
+    approach: [
+      ['Audit', 'Check every listing, the shop pages and the numbers.'],
+      ['Optimize', 'Rewrite the listings with the most to gain first.'],
+      ['Manage', 'Keep orders, stock and messages moving every day.'],
+      ['Review', 'Compare visits and sales, then plan the next changes.'],
+    ],
+    experienceTitle: 'Experience',
+    experience: [
+      ['Now', 'Etsy SEO expert and store manager, EmpireOne', 'Listing optimization and daily management of Etsy shops.'],
+      ['3+ years', 'Etsy', 'Etsy SEO, product research and store management.'],
+    ],
+    services: ['etsy-seo', 'ecommerce', 'seo'],
   },
 ];
